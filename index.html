@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Thư gửi Thảo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Effects - Ánh sáng khán phòng -->
+    <div class="party-background">
+        <div class="chandelier"></div>
+        <div class="sparkles-container" id="sparkles-container"></div>
+        <div class="floating-hearts" id="floating-hearts"></div>
+    </div>
+
+    <!-- Giai đoạn 1: Màn hình Login -->
+    <div id="login-screen" class="screen active">
+        <div class="login-container">
+            <h2 class="login-question">Vợ tương lai của anh tên gì nhỉ?</h2>
+            <input type="text" id="name-input" placeholder="Nhập tên của bạn..." autocomplete="off">
+            <button id="login-btn" class="btn-romantic">Xác nhận</button>
+            <p id="error-message" class="error-message"></p>
+        </div>
+    </div>
+
+    <!-- Giai đoạn 2: Hiệu ứng Loading -->
+    <div id="loading-screen" class="screen">
+        <div class="loading-container">
+            <div class="heart-progress-bar">
+                <div class="heart-progress-fill" id="heart-progress-fill"></div>
+            </div>
+            <p class="loading-text">Đợi chút Thảo nhá...</p>
+            <p class="loading-percentage" id="loading-percentage">0%</p>
+        </div>
+    </div>
+
+    <!-- Giai đoạn 3: Phong bì thư -->
+    <div id="envelope-screen" class="screen">
+        <div class="envelope-container">
+            <div class="envelope" id="envelope">
+                <div class="envelope-front">
+                    <div class="envelope-flap"></div>
+                </div>
+                <div class="envelope-back"></div>
+            </div>
+            <p class="envelope-hint">Thảo bấm vào bức thư đi</p>
+        </div>
+    </div>
+
+    <!-- Giai đoạn 4: Bức thư và Gallery -->
+    <div id="letter-screen" class="screen">
+        <div class="letter-gallery-wrapper">
+            <!-- Gallery bên trái -->
+            <div class="gallery gallery-left" id="gallery-left">
+                <div class="photo-frame">
+                    <img src="anh1.jpg" alt="Hà Thu Thảo" class="polaroid-photo">
+                </div>
+                <div class="photo-frame">
+                    <img src="anh2.jpg" alt="Hà Thu Thảo" class="polaroid-photo">
+                </div>
+                <div class="photo-frame">
+                    <img src="anh3.jpg" alt="Hà Thu Thảo" class="polaroid-photo">
+                </div>
+                <div class="photo-frame">
+                    <img src="anh4.jpg" alt="Hà Thu Thảo" class="polaroid-photo">
+                </div>
+            </div>
+            
+            <!-- Bức thư ở giữa -->
+            <div class="letter-container">
+                <div class="letter-paper" id="letter-paper">
+                    <div class="letter-content" id="letter-content"></div>
+                </div>
+            </div>
+            
+            <!-- Gallery bên phải -->
+            <div class="gallery gallery-right" id="gallery-right">
+                <div class="photo-frame">
+                    <img src="anh5.jpg" alt="Hà Thu Thảo" class="polaroid-photo">
+                </div>
+                <div class="photo-frame">
+                    <img src="anh6.jpg" alt="Hà Thu Thảo" class="polaroid-photo">
+                </div>
+                <div class="photo-frame">
+                    <img src="anh7.jpg" alt="Hà Thu Thảo" class="polaroid-photo">
+                </div>
+                <div class="photo-frame">
+                    <img src="anh8.jpg" alt="Hà Thu Thảo" class="polaroid-photo">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bản đồ tình yêu -->
+        <div class="love-map-container">
+            <div class="love-map">
+                <div class="country vietnam">
+                    <div class="country-label">Việt Nam</div>
+                    <div class="country-icon">🇻🇳</div>
+                </div>
+                <svg class="heart-path" viewBox="0 0 400 200" preserveAspectRatio="none">
+                    <defs>
+                        <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#ff9ec5;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#ffb6c1;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#ff9ec5;stop-opacity:1" />
+                        </linearGradient>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <!-- Đường kẻ trái tim nối 2 quốc gia -->
+                    <path id="heart-line" d="M 50 120 C 50 80, 100 60, 150 80 C 200 60, 250 80, 300 80 C 350 60, 350 100, 350 120" 
+                          fill="none" stroke="url(#heartGradient)" stroke-width="4" 
+                          stroke-dasharray="8,4" stroke-linecap="round" filter="url(#glow)"/>
+                    <!-- Trái tim ở giữa -->
+                    <path d="M 200 100 C 200 85, 185 75, 175 80 C 165 75, 150 85, 150 100 C 150 110, 175 130, 200 140 C 225 130, 250 110, 250 100 C 250 85, 235 75, 225 80 C 215 75, 200 85, 200 100 Z" 
+                          fill="url(#heartGradient)" opacity="0.6" filter="url(#glow)"/>
+                    <circle class="heart-dot start" cx="50" cy="120" r="6" fill="#ff9ec5" filter="url(#glow)">
+                        <animate attributeName="r" values="6;9;6" dur="2s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle class="heart-dot end" cx="350" cy="120" r="6" fill="#ff9ec5" filter="url(#glow)">
+                        <animate attributeName="r" values="6;9;6" dur="2s" begin="1s" repeatCount="indefinite"/>
+                    </circle>
+                    <text x="200" y="50" text-anchor="middle" fill="#ff9ec5" font-size="18" font-weight="bold" font-family="Dancing Script, cursive">3.700km</text>
+                </svg>
+                <div class="country japan">
+                    <div class="country-label">Nhật Bản</div>
+                    <div class="country-icon">🇯🇵</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio cho nhạc nền -->
+    <audio id="background-music" loop>
+        <source src="Một Nhà.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
